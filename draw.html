@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<body style="background-color: gainsboro; cursor: pointer; image-rendering: pixelated; overflow: hidden; overscroll-behavior-y: contain;">
+<canvas id="drawing" style="background-color: white; position: fixed; cursor: pointer;"></canvas>
+<canvas id="overlay" style="background-color: rgba(0, green, blue, 0); position: fixed; cursor: none;"></canvas>
+<input type="range" min="1" max="100" value="1" id="draw_scaler">
+<input type="color" id="color">
+<canvas id="image" style="visibility: hidden; position: fixed; background-color: aliceblue;"></canvas>
+<button onclick="show()">Get image</button>
+
+</body>
+<script>
+const canvases = Array.from(document.getElementsByTagName('canvas'))
+const size = 100
+
+const image = new Image()
+image.src = 'pen.png'
+
+let drag = false
+let toggle = true
+
+let draw_scale = 1
+document.getElementById('draw_scaler').addEventListener("input", function(event) {
+draw_scale = document.getElementById('draw_scaler').value
+})
+
+
+document.getElementById('color').addEventListener('input', function(event) {
+    draw.fillStyle = document.getElementById('color').value
+    //console.log('oi')
+})
+
+const overlay = document.getElementById('overlay')
+const drawing = document.getElementById('drawing')
+const shower = document.getElementById('image')
+const over = overlay.getContext('2d')
+const draw = drawing.getContext('2d')
+const img = shower.getContext('2d')
+img.fillStyle = 'black'
+img.fillRect(10, 10, 10, 10)
+console.log(img, shower)
+
+let details = navigator.userAgent
+let regexp = /android|iphone|kindle|ipad/i
+let isMobileDevice = regexp.test(details)
+
+if (isMobileDevice) {
+    canvases.forEach(element => {
+        element.style.top = '50%'
+        element.style.transform = 'translateY(-50%)'
+        element.style.top = 'left'
+        element.style.width = '100vw'
+        element.style.height = '100vw'
+        element.width = size
+        element.height = size
+    });
+document.getElementById('overlay').width = 100
+document.getElementById('overlay').height = 100
+
+window.onload = function() {
+    over.drawImage(image, 10, 10, 16, 16)
+
+document.getElementById('overlay').addEventListener('touchmove', function(p) {
+    document.getElementById('overlay').width = document.getElementById('overlay').width
+    rect = document.getElementById('overlay').getBoundingClientRect()
+    touch = p.touches[0] || p.changedTouches[0]
+    scaleX = size / rect.width
+    scaleY = size / rect.height
+    x = (touch.pageX - rect.left) * scaleX
+    y = (touch.pageY - rect.top) * scaleY
+    over.drawImage(image, x-16, y-16, 16, 16)
+    rect = document.getElementById('drawing').getBoundingClientRect()
+    scaleX = size / rect.width
+    scaleY = size / rect.height
+    x = (touch.pageX - rect.left) * scaleX
+    y = (touch.pageY - rect.top) * scaleY
+    draw.beginPath()
+    draw.arc(x, y, draw_scale, 0, 360)
+    draw.fill()
+
+
+})
+
+    document.getElementById('overlay').addEventListener('click', function() {
+    rect = document.getElementById('drawing').getBoundingClientRect()
+    touch = p.touches[0] || p.changedTouches[0]
+    scaleX = size / rect.width
+    scaleY = size / rect.height
+    x = (touch.pageX - rect.left) * scaleX
+    y = (touch.pageY - rect.top) * scaleY
+    draw.beginPath()
+    draw.arc(x, y, draw_scale, 0, 360)
+    draw.fill()
+    })
+
+
+}
+}
+else {
+canvases.forEach(element => {
+        element.style.left = '50%'
+        element.style.transform = 'translateX(-50%)'
+        element.style.top = '0'
+        element.style.width = '100vh'
+        element.style.height = '100vh'
+        element.width = size
+        element.height = size
+
+    });
+    document.getElementById('overlay').width = 100
+    document.getElementById('overlay').height = 100
+
+
+    window.onload = function() {
+    over.drawImage(image, 10, 10, 16, 16)
+    //over.fillStyle = 'rgba(0, 0, 0, 0)'
+
+document.getElementById('overlay').addEventListener('mousemove', function(p) {
+    document.getElementById('overlay').width = document.getElementById('overlay').width
+    rect = document.getElementById('overlay').getBoundingClientRect()
+    scaleX = size / rect.width
+    scaleY = size / rect.height
+    x = (event.clientX - rect.left) * scaleX
+    y = (event.clientY - rect.top) * scaleY
+    over.drawImage(image, x-16, y-16, 16, 16)
+    if(drag) {
+        rect = document.getElementById('drawing').getBoundingClientRect()
+    scaleX = size / rect.width
+    scaleY = size / rect.height
+    x = (event.clientX - rect.left) * scaleX
+    y = (event.clientY - rect.top) * scaleY
+    draw.beginPath()
+    draw.arc(x, y, draw_scale, 0, 360)
+    draw.fill()
+    }
+})
+}
+document.getElementById('overlay').addEventListener('click', function() {
+    rect = document.getElementById('drawing').getBoundingClientRect()
+    scaleX = size / rect.width
+    scaleY = size / rect.height
+    x = (event.clientX - rect.left) * scaleX
+    y = (event.clientY - rect.top) * scaleY
+    draw.beginPath()
+    draw.arc(x, y, draw_scale, 0, 360)
+    draw.fill()
+})
+document.getElementById('overlay').addEventListener('mousedown', function() {drag = true})
+document.getElementById('overlay').addEventListener('mouseup', function() {drag = false})
+
+}
+
+function show() {
+    toggle = !toggle
+    if(toggle) {
+    document.getElementById('overlay').style.display = 'block'}
+    if(!toggle) {
+    document.getElementById('overlay').style.display = 'none'}
+}
+
+
+
+
+</script>

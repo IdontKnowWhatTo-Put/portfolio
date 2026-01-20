@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @font-face {
+            font-family: MyFont;
+            src: url('Icons-normal.ttf');
+        }
+        p {font-family: MyFont; visibility: hidden;}
+
+        textarea {opacity: 0;}
+
+        input {height: 2em; width: 2em;}
+
+        ul {list-style-type: none;}
+
+        li {float: left; margin-left: 5%;}
+
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+        -webkit-appearance: none;}
+
+        input[type=number] {
+        -moz-appearance: textfield;}
+    </style>
+</head>
+<body>
+    <ul>
+        <li>Text size <input type="number" value="35" id="text_size"></li>
+        <li>Text color <input type="color" id="text_color"></li>
+        <li>Background color <input type="color" id="background_color" value="#ffffff"></li>
+        <li>Font [WIP]</li>
+        <li><button onclick="download()">Download as PNG</button></li>
+    </ul>
+
+    <p id="hi">hi</p>
+    <canvas id="canvas" style="position: absolute; width: 100%; height: 100%; left: 0%;"></canvas>
+    <textarea name="text" id="input"></textarea>
+</body>
+<script>
+const canvas = document.getElementById('canvas')
+const ctx = canvas.getContext('2d')
+
+const input = document.getElementById('input')
+
+size = 35
+
+scaler = window.innerHeight/window.innerWidth
+
+background = '#ffffff'
+
+text_c = '#000000'
+
+console.log(scaler, canvas.style, window.innerWidth)
+
+canvas.width = 2000
+canvas.height = 2000 * scaler
+
+window.onload = function(){
+ctx.font = `${size}px MyFont`
+ctx.fillText(' ', 0, size)
+}
+
+canvas.onclick = function(){
+    input.focus()
+}
+
+input.oninput = function(){
+    ctx.fillStyle = background
+    ctx.fillRect(0, 0, canvas.width, canvas.height)
+    ctx.fillStyle = text_c
+    height = size
+    h = input.value.split('\n')
+    h.forEach(element => {
+        ctx.fillText(element, 10, height)
+        height+=size
+    });
+}
+
+document.getElementById('text_size').oninput = function () {
+    size = Number(document.getElementById('text_size').value)
+    ctx.font = `${size}px MyFont`
+    console.log(ctx.font, size)
+}
+
+document.getElementById("text_color").oninput = function () {
+    ctx.fillStyle = document.getElementById("text_color").value
+    text_c = document.getElementById("text_color").value
+}
+
+document.getElementById("background_color").oninput = function () {
+    canvas.style.backgroundColor = document.getElementById("background_color").value
+    background = document.getElementById("background_color").value
+}
+
+input.onkeypress = function(e){
+    if(e.key == 'Enter'){input.value += '\n'}
+}
+
+function download(){
+    console.log('hi')
+    loader = document.createElement('a')
+    loader.setAttribute('download', 'text image')
+    canvas.toBlob((blob_) => {
+        url = URL.createObjectURL(blob_)
+        loader.href = url
+        loader.click()
+        URL.revokeObjectURL(blob_)
+    })
+    loader.remove()
+
+}
+
+</script>
+</html>

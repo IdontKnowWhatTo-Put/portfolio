@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<body style="--size: 30vw">
+<p></p>
+<canvas id="canvas" style="width: var(--size); height: calc(var(--size)*1.6);" style="display: inline-block;"></canvas>
+<p id="para" style="display: inline-block; font-size: x-large; position: absolute; top: 50%; transform: translate(10%, -350%);"></p>
+<p style="font-size: larger; position: absolute; top: 50%; display: inline-block; transform: translate(30%, 100%); text-align: left;">cost: <span id="cost"></span><br>pages: <span id="pages"></span></p>
+</body>
+<script>
+canvas = document.getElementById('canvas')
+canvas.width = 800
+canvas.height = canvas.width * 1.6
+ctx = canvas.getContext('2d')
+//ctx.fillRect(10, 10, 10, 10)
+const colorValues = [
+  {hex: "#F0F8FF", name: "AliceBlue"},
+  {hex: "#FAEBD7", name: "AntiqueWhite"},
+  {hex: "#00FFFF", name: "Aqua"},
+  {hex: "#7FFFD4", name: "Aquamarine"},
+  {hex: "#F0FFFF", name: "Azure"},
+  {hex: "#F5F5DC", name: "Beige"},
+  {hex: "#FFE4C4", name: "Bisque"},
+  {hex: "#000000", name: "Black"},
+  {hex: "#FFEBCD", name: "BlanchedAlmond"},
+  {hex: "#0000FF", name: "Blue"},
+  {hex: "#8A2BE2", name: "BlueViolet"},
+  {hex: "#A52A2A", name: "Brown"},
+  {hex: "#DEB887", name: "BurlyWood"},
+  {hex: "#5F9EA0", name: "CadetBlue"},
+  {hex: "#7FFF00", name: "Chartreuse"},
+  {hex: "#D2691E", name: "Chocolate"},
+  {hex: "#FF7F50", name: "Coral"},
+  {hex: "#6495ED", name: "CornflowerBlue"},
+  {hex: "#FFF8DC", name: "Cornsilk"},
+  {hex: "#DC143C", name: "Crimson"},
+  {hex: "#00FFFF", name: "Cyan"},
+  {hex: "#00008B", name: "DarkBlue"},
+  {hex: "#008B8B", name: "DarkCyan"},
+  {hex: "#B8860B", name: "DarkGoldenRod"},
+  {hex: "#A9A9A9", name: "DarkGray"},
+  {hex: "#A9A9A9", name: "DarkGrey"},
+  {hex: "#006400", name: "DarkGreen"},
+  {hex: "#BDB76B", name: "DarkKhaki"},
+  {hex: "#8B008B", name: "DarkMagenta"},
+  {hex: "#556B2F", name: "DarkOliveGreen"},
+  {hex: "#FF8C00", name: "DarkOrange"},
+  {hex: "#9932CC", name: "DarkOrchid"},
+  {hex: "#8B0000", name: "DarkRed"},
+  {hex: "#E9967A", name: "DarkSalmon"},
+  {hex: "#8FBC8F", name: "DarkSeaGreen"},
+  {hex: "#483D8B", name: "DarkSlateBlue"},
+  {hex: "#2F4F4F", name: "DarkSlateGray"},
+  {hex: "#2F4F4F", name: "DarkSlateGrey"},
+  {hex: "#00CED1", name: "DarkTurquoise"},
+  {hex: "#9400D3", name: "DarkViolet"},
+  {hex: "#FF1493", name: "DeepPink"},
+  {hex: "#00BFFF", name: "DeepSkyBlue"},
+  {hex: "#696969", name: "DimGray"},
+  {hex: "#696969", name: "DimGrey"},
+  {hex: "#1E90FF", name: "DodgerBlue"},
+  {hex: "#B22222", name: "FireBrick"},
+  {hex: "#FFFAF0", name: "FloralWhite"},
+  {hex: "#228B22", name: "ForestGreen"},
+  {hex: "#FF00FF", name: "Fuchsia"},
+  {hex: "#DCDCDC", name: "Gainsboro"},
+  {hex: "#F8F8FF", name: "GhostWhite"},
+  {hex: "#FFD700", name: "Gold"},
+  {hex: "#DAA520", name: "GoldenRod"},
+  {hex: "#808080", name: "Gray"},
+  {hex: "#808080", name: "Grey"},
+  {hex: "#008000", name: "Green"},
+  {hex: "#ADFF2F", name: "GreenYellow"},
+  {hex: "#F0FFF0", name: "HoneyDew"},
+  {hex: "#FF69B4", name: "HotPink"},
+  {hex: "#CD5C5C", name: "IndianRed"},
+  {hex: "#4B0082", name: "Indigo"},
+  {hex: "#FFFFF0", name: "Ivory"},
+  {hex: "#F0E68C", name: "Khaki"},
+  {hex: "#E6E6FA", name: "Lavender"},
+  {hex: "#FFF0F5", name: "LavenderBlush"},
+  {hex: "#7CFC00", name: "LawnGreen"},
+  {hex: "#FFFACD", name: "LemonChiffon"},
+  {hex: "#ADD8E6", name: "LightBlue"},
+  {hex: "#F08080", name: "LightCoral"},
+  {hex: "#E0FFFF", name: "LightCyan"},
+  {hex: "#FAFAD2", name: "LightGoldenRodYellow"},
+  {hex: "#D3D3D3", name: "LightGray"},
+  {hex: "#D3D3D3", name: "LightGrey"},
+  {hex: "#90EE90", name: "LightGreen"},
+  {hex: "#FFB6C1", name: "LightPink"},
+  {hex: "#FFA07A", name: "LightSalmon"},
+  {hex: "#20B2AA", name: "LightSeaGreen"},
+  {hex: "#87CEFA", name: "LightSkyBlue"},
+  {hex: "#778899", name: "LightSlateGray"},
+  {hex: "#778899", name: "LightSlateGrey"},
+  {hex: "#B0C4DE", name: "LightSteelBlue"},
+  {hex: "#FFFFE0", name: "LightYellow"},
+  {hex: "#00FF00", name: "Lime"},
+  {hex: "#32CD32", name: "LimeGreen"},
+  {hex: "#FAF0E6", name: "Linen"},
+  {hex: "#FF00FF", name: "Magenta"},
+  {hex: "#800000", name: "Maroon"},
+  {hex: "#66CDAA", name: "MediumAquaMarine"},
+  {hex: "#0000CD", name: "MediumBlue"},
+  {hex: "#BA55D3", name: "MediumOrchid"},
+  {hex: "#9370DB", name: "MediumPurple"},
+  {hex: "#3CB371", name: "MediumSeaGreen"},
+  {hex: "#7B68EE", name: "MediumSlateBlue"},
+  {hex: "#00FA9A", name: "MediumSpringGreen"},
+  {hex: "#48D1CC", name: "MediumTurquoise"},
+  {hex: "#C71585", name: "MediumVioletRed"},
+  {hex: "#191970", name: "MidnightBlue"},
+  {hex: "#F5FFFA", name: "MintCream"},
+  {hex: "#FFE4E1", name: "MistyRose"},
+  {hex: "#FFE4B5", name: "Moccasin"},
+  {hex: "#FFDEAD", name: "NavajoWhite"},
+  {hex: "#000080", name: "Navy"},
+  {hex: "#FDF5E6", name: "OldLace"},
+  {hex: "#808000", name: "Olive"},
+  {hex: "#6B8E23", name: "OliveDrab"},
+  {hex: "#FFA500", name: "Orange"},
+  {hex: "#FF4500", name: "OrangeRed"},
+  {hex: "#DA70D6", name: "Orchid"},
+  {hex: "#EEE8AA", name: "PaleGoldenRod"},
+  {hex: "#98FB98", name: "PaleGreen"},
+  {hex: "#AFEEEE", name: "PaleTurquoise"},
+  {hex: "#DB7093", name: "PaleVioletRed"},
+  {hex: "#FFEFD5", name: "PapayaWhip"},
+  {hex: "#FFDAB9", name: "PeachPuff"},
+  {hex: "#CD853F", name: "Peru"},
+  {hex: "#FFC0CB", name: "Pink"},
+  {hex: "#DDA0DD", name: "Plum"},
+  {hex: "#B0E0E6", name: "PowderBlue"},
+  {hex: "#800080", name: "Purple"},
+  {hex: "#663399", name: "RebeccaPurple"},
+  {hex: "#FF0000", name: "Red"},
+  {hex: "#BC8F8F", name: "RosyBrown"},
+  {hex: "#4169E1", name: "RoyalBlue"},
+  {hex: "#8B4513", name: "SaddleBrown"},
+  {hex: "#FA8072", name: "Salmon"},
+  {hex: "#F4A460", name: "SandyBrown"},
+  {hex: "#2E8B57", name: "SeaGreen"},
+  {hex: "#FFF5EE", name: "SeaShell"},
+  {hex: "#A0522D", name: "Sienna"},
+  {hex: "#C0C0C0", name: "Silver"},
+  {hex: "#87CEEB", name: "SkyBlue"},
+  {hex: "#6A5ACD", name: "SlateBlue"},
+  {hex: "#708090", name: "SlateGray"},
+  {hex: "#708090", name: "SlateGrey"},
+  {hex: "#FFFAFA", name: "Snow"},
+  {hex: "#00FF7F", name: "SpringGreen"},
+  {hex: "#4682B4", name: "SteelBlue"},
+  {hex: "#D2B48C", name: "Tan"},
+  {hex: "#008080", name: "Teal"},
+  {hex: "#D8BFD8", name: "Thistle"},
+  {hex: "#FF6347", name: "Tomato"},
+  {hex: "#40E0D0", name: "Turquoise"},
+  {hex: "#EE82EE", name: "Violet"},
+  {hex: "#F5DEB3", name: "Wheat"},
+  {hex: "#FFFFFF", name: "White"},
+  {hex: "#F5F5F5", name: "WhiteSmoke"},
+  {hex: "#FFFF00", name: "Yellow"},
+  {hex: "#9ACD32", name: "YellowGreen"}
+];
+
+random_color = function(){
+    num = Math.floor(Math.random()*(colorValues.length-1))
+    return(colorValues[num].hex)
+}
+canvas.style.backgroundColor = random_color()
+
+primaryColor = random_color()
+
+secondaryColor = random_color()
+
+corners = function () {
+    size = canvas.width/5
+    origin = {x: 0, y: 0}
+    ctx.fillStyle = secondaryColor
+    ctx.beginPath()
+    ctx.moveTo(origin.x, origin.y)
+    ctx.lineTo(origin.x+size, origin.y)
+    ctx.lineTo(origin.x, origin.y+size)
+    ctx.closePath()
+    ctx.fill()
+    origin = {x: canvas.width, y: 0}
+    ctx.beginPath()
+    ctx.moveTo(origin.x, origin.y)
+    ctx.lineTo(origin.x-size, origin.y)
+    ctx.lineTo(origin.x, origin.y+size)
+    ctx.closePath()
+    ctx.fill()
+    origin = {x: 0, y: canvas.height}
+    ctx.beginPath()
+    ctx.moveTo(origin.x, origin.y)
+    ctx.lineTo(origin.x+size, origin.y)
+    ctx.lineTo(origin.x, origin.y-size)
+    ctx.closePath()
+    ctx.fill()
+    origin = {x: canvas.width, y: canvas.height}
+    ctx.beginPath()
+    ctx.moveTo(origin.x, origin.y)
+    ctx.lineTo(origin.x-size, origin.y)
+    ctx.lineTo(origin.x, origin.y-size)
+    ctx.closePath()
+    ctx.fill()
+}
+
+square = function () {
+    size = canvas.width/5
+    ctx.fillStyle = primaryColor
+    origin = {x: canvas.width/5/2, y: canvas.width/5/2}
+    ctx.fillRect(origin.x, origin.y, canvas.width-size, canvas.height-size)
+}
+
+diamond = function () {
+    ctx.fillStyle = primaryColor
+    size = canvas.width/5
+    a = {x: canvas.width/5/2, y: canvas.width/5/2}
+    b = {x: canvas.width-canvas.width/5/2, y: canvas.width/5/2}
+    c = {x: canvas.width/5/2, y: canvas.height-canvas.width/5/2}
+    d = {x: canvas.width-canvas.width/5/2, y: canvas.height-canvas.width/5/2}
+    a.x+=(Math.sqrt((a.x-b.x)**2+(a.y-b.y)**2))/2
+    b.y+=(Math.sqrt((b.x-d.x)**2+(b.y-d.y)**2))/2 
+    d.x-=(Math.sqrt((d.x-c.x)**2+(d.y-c.y)**2))/2 
+    c.y-=(Math.sqrt((c.x-a.x)**2+(c.y-a.y)**2))/2 
+
+    ctx.beginPath()
+    ctx.moveTo(a.x, a.y)
+    ctx.lineTo(b.x, b.y)
+    ctx.moveTo(b.x, b.y)
+    ctx.lineTo(d.x, d.y)
+    //ctx.moveTo(d.x, d.y)
+    ctx.lineTo(c.x, b.y)
+    //ctx.moveTo(c.x, c.y)
+    ctx.lineTo(a.x, a.y)
+    //ctx.stroke()
+    ctx.fill()
+}
+
+ellipse = function () {
+    ctx.fillStyle = primaryColor
+    size = canvas.width/5
+    a = {x: canvas.width/5/2, y: canvas.width/5/2}
+    b = {x: canvas.width-canvas.width/5/2, y: canvas.width/5/2}
+    c = {x: canvas.width/5/2, y: canvas.height-canvas.width/5/2}
+    d = {x: canvas.width-canvas.width/5/2, y: canvas.height-canvas.width/5/2}
+    a.x+=(Math.sqrt((a.x-b.x)**2+(a.y-b.y)**2))/2
+    b.y+=(Math.sqrt((b.x-d.x)**2+(b.y-d.y)**2))/2 
+    d.x-=(Math.sqrt((d.x-c.x)**2+(d.y-c.y)**2))/2 
+    c.y-=(Math.sqrt((c.x-a.x)**2+(c.y-a.y)**2))/2
+
+    origin = {x: canvas.width/2, y: canvas.height/2}
+    ctx.beginPath()
+    ctx.ellipse(origin.x, origin.y, (Math.sqrt((b.x-origin.x)**2+(b.y-origin.y)**2)), (Math.sqrt((origin.x-a.x)**2+(origin.y-a.y)**2)), 0, 0, 360)
+    ctx.fill()
+}
+
+triangles = function () {
+    ctx.fillStyle = primaryColor
+    size = canvas.width/5
+    a = {x: canvas.width/5/2, y: canvas.width/5/2}
+    b = {x: canvas.width-canvas.width/5/2, y: canvas.width/5/2}
+    c = {x: canvas.width/5/2, y: canvas.height-canvas.width/5/2}
+    d = {x: canvas.width-canvas.width/5/2, y: canvas.height-canvas.width/5/2}
+    a.x+=(Math.sqrt((a.x-b.x)**2+(a.y-b.y)**2))/2
+    b.y+=(Math.sqrt((b.x-d.x)**2+(b.y-d.y)**2))/2 
+    d.x-=(Math.sqrt((d.x-c.x)**2+(d.y-c.y)**2))/2 
+    c.y-=(Math.sqrt((c.x-a.x)**2+(c.y-a.y)**2))/2 
+
+
+    ctx.beginPath()
+    ctx.moveTo(a.x, a.y)
+    ctx.lineTo(b.x, b.y-size/2)
+    ctx.lineTo(c.x, b.y-size/2)
+    ctx.lineTo(a.x, a.y)
+    ctx.fill()
+    ctx.beginPath()
+    ctx.moveTo(d.x, d.y)
+    ctx.lineTo(c.x, c.y+size/2)
+    ctx.lineTo(b.x, c.y+size/2)
+    ctx.lineTo(d.x, d.y)
+    ctx.fill()
+}
+
+function ballCorners() {
+    size = canvas.width/5
+    origin = {x: 0, y: 0}
+    ctx.fillStyle = secondaryColor
+    ctx.beginPath()
+    ctx.arc(origin.x, origin.y, size*0.75, 0, 360)
+    ctx.fill()
+    origin = {x: canvas.width, y: 0}
+    ctx.beginPath()
+    ctx.arc(origin.x, origin.y, size*0.75, 0, 360)
+    ctx.fill()
+    origin = {x: 0, y: canvas.height}
+    ctx.beginPath()
+    ctx.arc(origin.x, origin.y, size*0.75, 0, 360)
+    ctx.fill()
+    origin = {x: canvas.width, y: canvas.height}
+    ctx.beginPath()
+    ctx.arc(origin.x, origin.y, size*0.75, 0, 360)
+    ctx.fill()
+}
+
+
+mm = randNum(2)
+if(mm == 0){ballCorners()}if(mm == 1){corners()}
+hh = randNum(4)
+if(hh == 0){diamond()}if(hh == 1){square()}if(hh == 2){triangles()}if(hh == 3){ellipse()}
+
+function randNum(num){return Math.floor(Math.random()*num)}
+
+const Doing = ["prevent","film","betray","digitalize","wash","suprise","storm","embrace","kill","fill","dethrone","ask","barat","disguis","show","enlighten","judg","overpower","galvaniz","electrocut","plant","instruct","construct","believ","worshipp","shipp","pinn","behead","defenestrat","recruit","idolis","nam","hugg","patt","kickk","swindl","secur","bonk","ridicul","knight","paint","tickl","pierc","categoriz","targett","help","heal","mend","regard","hypnotiz","hat","lov","call","tantaliz","screw","tortur","bak","charm","brac","trad","immobiliz","behold","report","calm","claim","birth","level","vandaliz","shatter","pickeliz","pardon","dropp","shov","trampl","humbl","enabl","pick","protect","mutat","misjudg","materializ","mourn","mak","mock","mold","stabb","spar","strik","stabiliz","sheperd","sanction","shock","sign","salut","scandiliz","chuck","chill","govern","glu","keep","reap","normaliz","nick","question"]
+const Doing2 = ["sat","ate","forgot","drank","held","grew","cut","beat","broke","sold","fed","burnt",]
+const DoerS = ["Arnold the eternal","Mohrr the bark mage","the red magician","Arrond king of arachnids","Belzus fallen knight","Gaahz the demon of Dairn","Baius the last strike of Dairn","Casmus manifold enigma","Henry","my lad","Falkiihr dancer of the fallen","Orzak third lightbringer","Bassius the one called to kill","Hassen king of the fair lands","Mos’uuhl ghoul of the verdant craig","Garold the promise of night","Bastora lover of rivers","Sectus the man in the box","Arr’gaut goat of doom","the specter of infinite truths","the golden apple of Perr’ahur","Perr’ahur the gardener of divinity","Armol the walking molt","Seth’ish the once becoming snake","the gate of a thousand lands","that which lurks beneath fair lands","the heraldry of the fair lands","the breath of Gaahz","Armeniz lord commander of Dairn","the infinite pickeljar","the reddish brown door","David the unicorn","Morius archmage of the fair lands","the knife of apple cutting","the (super)long spear","a coin"]
+const Doer = ["I","they","we","you","Dairnian knights","some mages","a couple of giants","the commonwealth","bored readers","things beyond the gate","the minions of Mohrr","some cultists of Gaahz"]
+const Anfang = ['How', 'When', 'The story of how','Before','After','Why? Becouse','As']
+
+function paragraph() {
+    x = randNum(2)
+    p = ''
+    if(randNum(2) == 1) {r = Doing[randNum(Doing.length)] + 'ed'} else{r = Doing2[randNum(Doing2.length)]}
+    if(x == 0){p+= `${Anfang[randNum(Anfang.length)]} ${DoerS[randNum(DoerS.length)]} ${r} ${DoerS[randNum(DoerS.length)]}`}
+    if(x == 1){p+= `${Anfang[randNum(Anfang.length)]} ${Doer[randNum(Doer.length)]} ${r} ${DoerS[randNum(DoerS.length)]}`}
+    return p
+}
+
+
+
+const multiple = ["five","infinite","two","six","dozen","many","common","rare","abundant","ample","numerous","bountiful","copious","countless","plentiful","extensive","infinite","limitless","profuse","sufficient","adequate","scant","sparse","meager","insufficient","scarce","minimal","modest","generous","substantial","considerable","enough","overflowing","surplus","excessive"]
+const single = ["red","large","hot","cold","sad","funny","crazy","green","old","ancient","petrified","verdant","drunken","sinister","young","mythical","balding","brown","sibyllic","beastial","angelic","demonic","weird","magical","stupid","menacing","imposing","aquatic","ghostly","undead","animated","royal","imperial","sacred","bloody","tasty","honest","lying","prophetic","electric","acidic","arid","aberrant","warring","lucky","sly","sneaky","happy","glowing","immortal","flying","adventurous","hungry","thirsty","rich","poor","golden","lazy","curious","religious","devout","pure","northern","eastern","joyful","symbolic","content","lonely","jealous","annoyed","amused","bold","calm","charismatic","humble","insightful","genuine","charming","beautiful","handsome","stunning","radiant","cute","kind","creative","sharp","wise","brave","smart","astute","bashful","dark","dirty","romantic","dizzy","exotic","easygoing","fresh","frugal","formal","graceful","gargantuan","gigantic","jaded","knightly","mighty","mature","nifty","odd","oily","dark","brooding","playful","puzzled","quick","rude","shiny","scary","tiny","vicious"]
+const thing = ["maiden","jewel","lion","dog","sword","lord","king","jester","hero","villain","bastard","lake","forest","ent","cat","book","dagger","cape","hand","painting","bird","hawk","hen","chicken","horse","cow","pig","soldier","knight","magician","wizard","priest","statue","artificer","painter","rogue","sorcerer","warlock","druid","barbarian","fella","god","angle","demon","warlord","ranger","enforcer","builder","lumberjack","ghost","baron","scarecrow","crow","beast","ruler","preacher","teacher","inquisitor","guard","wanderer","peddler","merchant","student","singer","fisher","farmer","tailor","weaver","beekeeper","master","warden","jailor","archer","hunter","troll","guy","brewer","bartender","noble","sister","brother","philosopher","scientist","researcher","mother","father","shipwright","smith","tinkerer","shoemaker","doctor","woodcarver","cleric","mage","donkey","peasant","farmhand","prince"]
+
+function title() {
+    r = randNum(4)
+    //s = ''
+    if(r == 0){
+        s = `The ${multiple[randNum(multiple.length)]} ${single[randNum(single.length)]} ${thing[randNum(thing.length)]}s`
+    }
+    if(r == 1){
+        s = `The ${single[randNum(single.length)]} ${single[randNum(single.length)]} ${thing[randNum(thing.length)]}`
+    }
+    if(r == 2){
+        s = `The ${single[randNum(single.length)]} ${thing[randNum(thing.length)]}s`
+    }
+    if(r == 3){
+        s = `The ${single[randNum(single.length)]} ${thing[randNum(thing.length)]}`
+    }
+    return s
+}
+
+author = ["Sextuce's", "Hubert Garnim's", "Colm Surn's","Von Arnend's", "Marcus Mandrel's","Ern von Hurn's", "Saihn Sahr's","Opius Irn's","Borst of Dairn's","Boris L'erol's","Draco von drakus'","Feln Falima's","Kain Lupó's","Corum Alim's","Rot von Azrus'","Mathew San's","Armi D'aranc's"], 
+informant = ["encyclopedia", "dictionary", "grimoire", "treatie", "edict", "theory",'compendium','theorem','paradigm']
+target = ['natural', 'arcane','accursed','divine','eldrich','mechanical','herbal','scientific','ancient','aberant','demonic','angelic','geographic','cosmopolitan']
+
+function encyc() {
+    return `${author[randNum(author.length)]} ${target[randNum(target.length)]} ${informant[randNum(informant.length)]}`
+}
+
+
+
+
+k = randNum(3)
+if(k == 0){document.getElementById('para').innerText = title()}if(k == 1){document.getElementById('para').innerText = paragraph()}if(k == 2){document.getElementById('para').innerText = encyc()}
+
+
+document.getElementById('cost').innerText = `${randNum(60)+1}gp, ${randNum(9)+1}sp`
+document.getElementById('pages').innerText = `${randNum(2000)}`
+
+
+</script>

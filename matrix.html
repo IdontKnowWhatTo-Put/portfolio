@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<body>
+    <label for="number">Size of matrix</label>
+    <input type="text" name="number" id="number" oninput="make()">
+    <div id="matrix" style="width: 10vw;"></div>
+    <button onclick="calculate()">Gen ans</button>
+    <p id="ans"></p>
+</body>
+<script>
+div = document.getElementById('matrix')
+ans = document.getElementById('ans')
+size = 3
+rows = []
+cols = []
+matrix = []
+done = []
+
+function eliminate(row, col, matris) {
+    //console.log(matrix)
+    m = matris
+    console.log(done)
+    if(Number.isInteger(done[Math.sqrt(m.length)])){
+        done[Math.sqrt(m.length)] += 1}
+    inp1 = col.filter(item => row.includes(item))
+    inp2 = m.filter(item => !row.includes(item) && !col.includes(item))
+    console.log(inp2.length, inp2)
+    if(inp2.length > 4){ 
+        if(done[Math.sqrt(m.length)]%2 == 0){console.log("plus", inp2); symbol = '+'}
+        else{symbol = '-'}
+        console.log('hi')
+        return `${inp1} * (${eliminate(rows[1], rows[1], inp2)}) ${symbol}`
+    }
+    else{
+        return `(${inp2[0].value}*${inp2[2].value})-(${inp2[1].value}*${inp2[3].value})`
+    }
+    //return [col.filter(item => row.includes(item)) ,matrix.filter(item => !row.includes(item) && !col.includes(item))]
+}
+
+/*function flatten(matix) {
+    if(matix.length <=! 4){
+        for(i = 0; i < Math.sqrt(matix.length); i++){
+            t = eliminate(rows[i], cols[i], matix)[0]
+            d = flatten(eliminate(rows[i], cols[i], matix)[1])
+            //flatten(matix)
+            list += `(${t.value}*${d})`
+            if(i % 2 == 0){
+                list += '+'
+            }
+            else{
+                list += '-'
+            }
+        }
+    }
+    else{function m(){return `((${matix[0].value}*${matix[3].value})-(${matix[1].value}*${matix[2].value}))`}}
+    return list
+}
+*/
+list = ""
+
+function make() {
+   number = document.getElementById('number').value 
+   Array.from(document.getElementsByClassName('cell')).forEach(n => {
+    n.remove()
+   });
+   for(i = 0; i<number**2;i++){
+    s = document.createElement('input')
+    s.type = 'text'
+    s.id = i+1
+    s.style.height = `${size}vw`
+    s.style.width = `${size}vw`
+    s.classList.add('cell')
+    s.classList.add(`${Math.ceil((i+1)/number)}row`) //row
+    s.classList.add(`${(number - ((i-(Math.ceil((i+1)/number))*number)*-1))+1}col`) //col
+    s.value = i+1
+    div.appendChild(s)
+    matrix.push(s)
+   }
+   for(i = 0; i<number;i++){
+   rows.push(Array.from(document.getElementsByClassName(`${i+1}row`)))
+   cols.push(Array.from(document.getElementsByClassName(`${i+1}col`))) 
+   }
+   for(i = 0; i < number; i++){
+    
+   }
+   div.style.width = `${(((size+1)*number)+1)}vw`
+   matrix.forEach(element => {
+        done.push(0)
+    });
+   r = eliminate(rows[0],cols[0], matrix)
+   console.log(matrix, rows, cols, r)
+}
+
+function calculate() {
+    r = eliminate(rows[0], cols[0], matrix)
+    document.getElementById('ans').innerText = r
+}
+
+
+
+</script>

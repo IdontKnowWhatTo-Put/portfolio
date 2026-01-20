@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<body style="font-family: monospace; text-align: center; font-size: x-large; background-color: mediumvioletred; color: aliceblue;">
+<p id="equation_place" style="margin-top: 15%;"></p>
+<label for="ans1">The 1st answer </label>
+<input type="text" name="ans1" id="ans1" style="height: 1em;">
+<br>
+<label for="ans2" style="--text_width: 10px;">The 2nd answer </label>
+<input type="text" name="ans2" id="ans2" style="height: 1em;">
+<br>
+<button onclick="check()" style="width: 5vw; height: 5vh; margin-top: 5vh;"></button>
+
+</body>
+<script>
+function random(x) {
+    r = Math.floor(Math.random()*x)
+    return r
+}
+let displayed_equation = ''
+let ans1 = 0
+let ans2 = 0
+while(true) {
+displayed_equation = ''
+let pot_list = []
+let x_list = []
+let num_list = []
+let a = 0
+let b = 0
+let c = 0
+
+for(a = random(9)+1;a > 0; a--) {
+    x = random(40)-20
+    //displayed_equation += ' '
+    type = random(3)
+    if(x > 0) {displayed_equation+= ' +'}
+    else {displayed_equation += ' '}
+    if(type == 0) {pot_list.push(x); displayed_equation+= `${x}x*2`}
+    if(type == 1) {x_list.push(x); displayed_equation+= `${x}x`}
+    if(type == 2) {num_list.push(x); displayed_equation+= `${x}`}
+}
+displayed_equation += ' = '
+for(a = random(9)+1;a > 0; a--) {
+    x = random(40)-20
+    //displayed_equation += ' '
+    type = random(3)
+    //console.log(type)
+    if(x > -1) {displayed_equation+= ' +'}
+    else {displayed_equation += ' '}
+    if(type == 0) {pot_list.push(-x); displayed_equation+= `${x}x^2`}
+    if(type == 1) {x_list.push(-x); displayed_equation+= `${x}x`}
+    if(type == 2) {num_list.push(-x); displayed_equation+= `${x}`}
+}
+//console.log(a, b, c)
+pot_list.forEach(y => {
+    a += y
+});
+x_list.forEach(y => {
+    b += y
+});
+num_list.forEach(o => {
+    c += o
+});
+//console.log(displayed_equation, a, b, c, pot_list, x_list, num_list)
+ans1 = (-b + Math.sqrt(b**2 +(-4*a*c)))/(2*a)
+ans2 = (-b - Math.sqrt(b**2 +(-4*a*c)))/(2*a)
+//console.log(typeof(8.3124))
+//console.log(displayed_equation, ans1, ans2, pot_list, x_list, num_list, a, b, c, typeof(ans1), typeof(ans2))
+if(Number.isInteger(ans1) && Number.isInteger(ans2)) {if(ans1 !== 0 && ans2 !== 0) {break}}
+
+}
+console.log(ans1, ans2, displayed_equation)
+document.getElementById("equation_place").innerText = displayed_equation 
+vast_alue1 = document.getElementById('ans1')
+vast_alue2 = document.getElementById('ans2')
+
+
+function check() {
+    if((vast_alue1.value == ans1 && vast_alue2.value == ans2)||(vast_alue1.value == ans2&&vast_alue2.value == ans1)) {alert("right!")}
+    else {alert('wrong!')}
+}
+</script>

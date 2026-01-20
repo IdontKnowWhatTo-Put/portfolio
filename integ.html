@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<body style="background-color: lightblue;">
+    <p>Calculate the integration (for ln use a precise calculator)</p>
+    <canvas id="hey" width="100" height="100" style="height: 50px; width: 40px;"></canvas>
+    <span style="position: relative; top: -20px;" id="question">mm</span>
+    <p></p>
+    <textarea name="Answer" id="Answer" style="width: 400px; height: 200px; background-color: lightskyblue;"></textarea>
+    <p></p>
+    <button onclick="check()" style="background-color: lightskyblue;">Answer</button>
+</body>
+<script>
+function random() {return(Math.floor(Math.random()*10)+1)} 
+/*
+nx^n | n/x | n | n^x | nx
+*/
+function start() {
+let a = ''
+let c = ''
+
+for(i = 0; i < 10; i++){
+b = Math.ceil(random()/2)
+
+n = random()
+
+if(b==1){
+let pot = random()
+
+a += `${n}x^${pot}` //nx^n
+c += `${n} * x^${pot+1}/${pot+1}`
+}
+if(b==2){
+a += `${n}/x` //n/x
+if(n > 1){c += `${n} * ln|x|`}
+else{c += 'ln|x|'}
+}
+if(b==3){
+a += String(n) //n
+if(n > 1){c += `${n}x`}
+else{c += 'x'}
+}
+if(b==4){
+a += `${n}^x` //n^x
+if(n > 1){c += `${n}^x/${Math.log(n)}`}
+}
+if(b==5){
+a += `${n}x` //nx
+if(n > 1){c += `${n} * x^2/2`}
+else{c += `x^2/2`}
+}
+if(i < 9){a += ' + '; c += ' + '}
+}
+c += ' + c'
+console.log(c)
+document.getElementById('question').innerText = a
+return(c)
+}
+//console.log(a)
+c = start()
+
+
+
+function check() {
+    if(document.getElementById('Answer').value == c){
+        alert('Yay, you got it right')
+        c = start()
+        document.getElementById('Answer').value = ''
+    }
+    else{alert('Wrong!!!')}
+}
+
+
+canvas = document.getElementById('hey')
+ctx = canvas.getContext('2d')
+origin = [canvas.width/2, canvas.height/2-23]
+//ctx.fillRect(origin, 10, 10)
+ctx.lineWidth = 2
+ctx.beginPath()
+ctx.moveTo(origin[0], origin[1])
+ctx.lineTo(origin[0], origin[1]+46)
+ctx.stroke()
+ctx.closePath()
+ctx.beginPath()
+ctx.arc(origin[0]+10, origin[1], 10, Math.PI, Math.PI+Math.PI*0.75)
+ctx.stroke()
+ctx.closePath()
+ctx.beginPath()
+ctx.arc(origin[0]-10, origin[1]+46, 10, 0, Math.PI*0.75)
+ctx.stroke()
+
+
+</script>

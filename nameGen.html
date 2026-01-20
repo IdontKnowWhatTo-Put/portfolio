@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<body>
+<div id="middle"><div id="textarea"><p id="text1">kjdvksjobijsbo</p><br><br><br><p id="text2">fjlwrejvoiewj</p></div><button id="generate" onclick="generate()">Generate</button></div>
+
+<style>
+html {background-color: indigo; align-items: center;}
+#middle {background-color: midnightblue; 
+    height: 700px; 
+    width: 80%; 
+    top: 0; left: 50%;
+    transform: translate(-50%, 0);
+    position: fixed;
+}
+#textarea {background-color: cornsilk;
+    width: 80%;
+    height: 70%;
+    position: fixed;
+    top: 0; left: 50%;
+    transform: translate(-50%, 0);
+    justify-content: center;}
+p {top: 0px;color: rebeccapurple; font-size: larger; width: 47%; justify-content: left; align-items: center; display: flex; position: fixed;}
+#text1 {left: 3%;}
+#text2 {padding-left: 9%; border-left-color: indigo; left: 50%; border-left: 5px;}
+#generate {background-color: aliceblue;
+position: fixed;
+top: 75%; left: 50%;
+width: 40%; height: 15%;
+transform: translate(-50%, 0);
+align-items: center;
+color: darkorchid;
+font-size: xx-large;}
+#generate:hover {background-color: gainsboro;}
+</style>
+<script>
+
+function randomize(arr) {
+    return arr[Math.floor(arr.length * Math.random())];
+}
+
+const Name1 = ["otto","caius", "michael", "markus", `${randomize(["", "se"])}bastian`, "franz", "hanz", "marie", "paul", "elias", "theo", "felix", "emilia", "emma", "adelia", "adelma", "adolfine", "albrecht", "albert", "alberta", "arnold", `${randomize(["gott", "bald", "mann", "bell", "erl", "os"])}fried`, "bermann", "bernard", "bertha", "bertrun", "björn", "brigitte", "brunhild", "charlotte", "carlo", "edda", "edgar", "edwin", "erdhard", "erwin", "freimund", "gerhard", "gertrud", "gunnar", "harald", "henrike", "hermut", "hilde", "ingmar", "isolde", "konrad", "kurt", "leif", "lotte", "luise", "mathilda", "merwin", "mina", "olaf", "raimund", "ralf", "randolf", "robert", "rosalinda", "siegram", "thoesten", "ulf", "waldemar", "walter"]
+const SurName1 = ["tief", "erel", "orst", "garn", "bern", "bart", "tra", "gein", "roll", "serd", "fell", "ret", "galn", "syndel", "gyndlei", "huld", "reil", "rein", "galm", "palf", "tren", "setten", "reck", "merden", "mohr", "leik", "reil", "paim", "moll", "nurnel", "rallen", "sellen", "fall", "hörsten", "syllen", "rind", "arter", "daill", "hilnycken", "harken", "dain", "elvos", "ers", "url", "bruhn", "lytt"]
+const SurName2 = ["holm", "borg", "stein", "heim", "bryck", "garn", "burg", "ten", "mann", "hof", "gang", "ig", "lihn", "lich"]
+const Ephitat1 = ["Lummelammen", "Suuri", "Valkoinen", "Vihreä", "Karhun", "Haukkain", "Ikuinen", "Unohdettu", `Tuhat${randomize(["silmä", "jalka", "kasvo", "ään", "käs", "tahto", "kiel"])}inen`, "Suonsilmän", "Sumun", "Kauasmaiden", "Riistain", "Kaskinen", "Kullattu", "Kirottu", "Limingrabin", "Auringon", "Valheellinen", "Harmaasävyinen", "Verinen", "Synkkä", "Myrskyisä", "Kullattu", "Monivärinen", "Vankka", `Vakavanha`, "Aamunkoin", "Myrskytuulen", "Kivenkova", "Luova", "Valaistunut", "Onnenkantamoisten", "Jaloin", "Salon", "Liekehtivä", "Sairaalloinen", "Mustanpuhuva", "Karmiininpunainen", `Pyhän ${randomize(["Ardredin", "Keshilin", "Caylinin", "Scholnin", "Fimilin", "Syunen", "Casmilin"])}`, "Lohikäärmeherrain", "Aelorian", "Kilnin", "Dailnarin", "Belan", "Quinin", "Serain", "Otollan", "Arkanin", "Hinbruckin", "Ulmin", "Arenin", "Rhynin", "Duchardin"]
+const Ephitat2 = ["vaeltaja", "varjo", "noita", "ritari", "toivo", "tuho", "tahto", "katalysti", "valtijas", "vartija", "kaitsija", "tietäjä", "pelastaja", "vapahtaja", "kosto", "palvelija", "seuraaja", "poika", "piru", "pappi", "ratsastaja", "soturi", "kieli", "kurkku", "pelastaja", "myrsky", "ihmelapsi", "loitsukko", "seuraaja", "tahto", "paimen", "paroni", "tytär"]
+
+function singleRandomEphitat() {x = randomize(Ephitat1) + " " + randomize(Ephitat2) + "<br>"; return x}
+function singleRandomSurname() {y = randomize(Name1);z=randomize(SurName1);x = randomize(["", "", "", "sir ", "von ", "", "", "", ""]) + y.charAt(0).toUpperCase() + y.slice(1) + randomize([" ", " von ", " d'", " al ", " di ", " ", " ", " "]) + z.charAt(0).toUpperCase()+z.slice(1)+randomize(SurName2) + "<br>";return x}
+let y = ""
+let z = ""
+z+= singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()
+y+= singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()
+
+const textarea1 = document.getElementById("text1")
+const textarea2 = document.getElementById("text2")
+function generate() {
+    z = singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()
+    y = singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()
+    textarea1.innerHTML = z + "<br>" + y
+    z = singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()+singleRandomSurname()
+    y = singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()+singleRandomEphitat()
+    textarea2.innerHTML = z + "<br>" + y
+}
+generate()
+</script>    
+
+</body>

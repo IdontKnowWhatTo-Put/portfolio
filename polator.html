@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<body style="display: inline-block;">
+<div id="container" style="display: inline-block; width: 10%;">
+<input type="text" style="float: left; width: 40%;" value="X" disabled="disabled">
+<input type="text" style="float: left; width: 40% "value="Y"disabled="disabled">
+<input type="text" style="float: left; width: 40%;" value="0" class="cordinate">
+<input type="text" style="float: left; width: 40% "value="0"class="cordinate">
+<input type="text" style="float: left; width: 40%"value="0"class="cordinate">
+<input type="text" style="float: left; width: 40%"value="0"class="cordinate">
+</div>
+<button onclick="add()">More rows</button>
+<input type="text" name="value" id="value">
+<button onclick="calculate()">Calculate</button>
+
+<p>Answers:<br>
+    R: <span id="r"></span><br>
+    Correlation: <span id="correlation"></span><br><br>
+    Proportional: <span id="Proportional"></span><br>
+    Power: <span id="power"></span><br>
+    Inverse: <span id="inverse"></span><br>
+    Inverse squared: <span id="inverse_sq"></span><br>
+    Quadratic: <span id="quadratic"></span><br>
+    Linear: <span id="Linear"></span><br>
+</p>
+</body>
+<script>
+function add() {
+    x = document.createElement('input')
+    y = document.createElement('input')
+    x.type = 'text'
+    y.type = 'text'
+    x.style.float = 'left'
+    x.style.width = '40%'
+    y.style.float = 'left'
+    y.style.width = '40%'
+    x.value="0"
+    y.value="0"
+    x.classList.add("cordinate")
+    y.classList.add("cordinate")
+    document.getElementById('container').appendChild(x)
+    document.getElementById('container').appendChild(y)
+}
+//console.log(Math.log(Math.E))
+function calculate() {
+    inputList = Array.from(document.getElementsByClassName('cordinate'))
+    valueToGet = document.getElementById('value').value
+    xy = 0
+    x2 = 0
+    y2 = 0
+    ax = 0
+    ay = 0
+    mx = Number(2*inputList[2].value)
+    my = Number(2*inputList[3].value)
+    a1 = 0, a2y = 0, a2x = 0, a3 = 0, b1 = 0, b2 = 0, Eu = 0, Eu2=0, Euy = 0, Ey=0, Ex=0, Exy=0, Exp2=0, Exp3=0, Exp4=0, Exp2y=0, Eu22=0, Eu2y=0
+    console.log(inputList)
+    for(i = 0; i < inputList.length; i+=2){
+        x = Number(inputList[i].value)
+        y = Number(inputList[i+1].value)
+        xy+=x*y
+        x2+=x**2
+        y2 += y**2
+        mx-=Number(inputList[i].value)
+        my-=Number(inputList[i+1].value)
+        a1+= Math.log(x)*Math.log(y)
+        a2x+= Math.log(x)
+        a2y+= Math.log(y)
+        a3+= Math.log(x)**2
+        b1 += Math.log(y)
+        b2 += Math.log(x)
+        ax += x
+        ay += y
+        u = 1/x
+        Eu += u
+        u2 = 1/x**2
+        Eu2 += u2
+        Euy += y*u
+        Ey += y
+        Ex += x
+        Exy += x*y
+        Exp2 += x**2
+        Exp3 += x**3
+        Exp4 += x**4
+        Exp2y += (x**2)*y
+        Eu22 += u2**2
+        Eu2y += u2*y
+    }
+    a = xy/x2
+    let ans = a*valueToGet
+    document.getElementById('Proportional').innerText = ans
+    m = my/mx
+    ans2 = Number(inputList[1].value) + Number(m * (valueToGet-inputList[0].value))
+    console.log(inputList[1].value, m, mx, my, valueToGet-inputList[0].value)
+    document.getElementById('Linear').innerText = ans2
+    //power 
+    n = inputList.length/2
+    a2 = a2x * a2y
+    a4 = a2x**2
+    a = (n*a1-a2)/(n*a3-a4)
+    b1/= n
+    b2/= n
+    b3 = b1 - (a * b2)
+    b = Math.E**b3
+    console.log('a',a, a1, a2, a3, a4, 'b', b, b1, b2, b3)
+    ans3 = Number(b*valueToGet**a)
+    console.log(a, b)
+    document.getElementById('power').innerText = ans3
+    r = ((n*xy)-(ax*ay))/Math.sqrt((n*x2-ax**2)*(n*y2-ay**2))
+    document.getElementById('r').innerText = r
+    if(r == 0 || r == NaN){document.getElementById('correlation').innerText = 'No correlation'}
+    else if(r == 1){document.getElementById('correlation').innerText = 'Perfect positive correlation'}
+    else if(r == -1){document.getElementById('correlation').innerText = 'Perfect negative correlation'}
+    else if(0.6 < r && r < 1){document.getElementById('correlation').innerText = 'Strong positive correlation'}
+    else if(0.2 < r && r < 0.8){document.getElementById('correlation').innerText = 'Moderate positive correlation'}
+    else if(0 < r && r < 0.4){document.getElementById('correlation').innerText = 'Weak positive correlation'}
+    else if(-0.3 < r && r < 0){document.getElementById('correlation').innerText = 'Weak negative correlation'}
+    else if(-0.3 < r && r < -0.8){document.getElementById('correlation').innerText = 'Moderate negative correlation'}
+    else if(-0.6 < r && r < -1){document.getElementById('correlation').innerText = 'Sreong negative correlation'}
+    d = n*Eu2-(Eu)**2
+    da = (Eu2*Ey)-(Eu*Euy)
+    db = (n*Euy)-(Eu*Ey)
+    a = da/d
+    b = db/d
+    ans = (a) + (b/valueToGet)
+    console.log(d, da, db, a, b, ans, 'e', Ey, Eu2, Eu, Euy, n)
+    document.getElementById('inverse').innerText = ans
+    d = Exp2*((Exp2*Exp2)-(Exp3*Ex))-Ex*((Exp3*Exp2)-(Ex*Exp4))+n*((Exp3*Exp3)-(Exp2*Exp4))
+    da = Ey*((Exp2*Exp2)-(Ex*Exp3))-Ex*((Exy*Exp2)-(Ex*Exp2y))+n*((Exy*Exp3)-(Exp2y*Exp2))
+    db = Exp2*((Exy*Exp2)-(Exp2y*Ex))-Ey*((Exp3*Exp2)-(Exp4*Ex))+n*((Exp3*Exp2y)-(Exp4*Exy))
+    dc = Exp2*((Exp2*Exp2y)-(Exy*Exp3))-Ex*((Exp3*Exp2y)-(Exp4*Exy))+Ey*((Exp3*Exp3)-(Exp4*Exp2))
+    a = da/d
+    b = db/d
+    c = dc/d
+    ans = a*valueToGet**2+b*valueToGet+c
+    document.getElementById("quadratic").innerText = ans
+    d = (Eu2*Eu2)-(n*Eu22)
+    da = (Ey*Eu2)-(Eu2y*n)
+    db = (Eu2*Eu2y)-(Eu22*Ey)
+    a = da/d
+    b = db/d
+    ans = (a/x**2)+b
+    console.log(a, b)
+    document.getElementById("inverse_sq").innerText = ans
+}
+
+
+
+
+
+</script>

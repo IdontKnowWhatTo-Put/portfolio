@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<body>
+<p id="hint">Solve for x. Please write your answer with the accuracy of two decimals regardles of them actually being there. (aka. 1.00, 2.50, 0.97, 22.30 etc.). Also, if the equation seems impossible, try writing -Infinity or Infinity.</p>
+<br>
+<p id="equation"></p>
+<label for="writing_area" id="writing_label">x = </label>
+<textarea id="writing_area"></textarea>
+<style>
+#equation {font-size: xx-large; margin-left: 5vw;}
+#hint {font-size: larger;}
+#writing_label {font-size: xx-large; margin-left: 5vw;}
+#writing_area {font-size: xx-large; height: 1em;resize: none;transform: translate(0,0.2em); background-color: rgba(0, 0, 0, 0.174); list-style: none; overflow: hidden;}
+#writing_area::marker{display: none;}
+body {background-color: thistle;}
+</style> 
+<script>
+//console.log(math.sqrt(8))
+
+function randomize(x, y) {
+    r = Math.floor(Math.random()*x)+y+1
+//    console.log(r)
+    return r
+}
+const writing_area = document.getElementById("writing_area")
+const text_area = document.getElementById("equation")
+function z() {
+let x_lista = []
+let float_lista = []
+let equation_text = ""
+for(i = randomize(3,2);i > 0; i--) {
+    x = randomize(2,0)
+    if(x == 1) {x_num = randomize(20,-10); x_lista.push(x_num); equation_text += ` ${x_num}x `}
+    else {float_num = randomize(50, 0); float_lista.push(float_num*-1); equation_text += ` ${float_num} `}
+    equation_text += "+"}
+equation_text = equation_text.slice(0,-1)
+equation_text += "="
+for(i = randomize(3,2);i > 0; i--) {
+    y = randomize(2,0)
+    if(y == 1){x_num = randomize(20, -10); x_lista.push(x_num*-1); equation_text += ` ${x_num}x `}
+    else {float_num = randomize(50,0); float_lista.push(float_num); equation_text += ` ${float_num} `}
+    equation_text += "+"
+}
+x_answer = 0
+x_lista.forEach(i => {
+    x_answer += i
+});
+float_answer = 0
+float_lista.forEach(i => {
+    float_answer += i
+});
+answer = float_answer/x_answer
+answer = answer.toFixed(2)
+
+equation_text = equation_text.slice(0,-1)
+text_area.innerText = equation_text
+console.log(x_lista, float_lista, equation_text, answer)
+}
+function check(value) {
+    console.log("ij")
+    if(value == answer) {
+    console.log(true)
+}}
+z()
+writing_area.addEventListener('input', function() {if(writing_area.value == answer){alert("That's right champ, onto the next equation ya go"), z()}})
+</script>
+</body>

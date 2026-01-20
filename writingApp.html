@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<body>
+<nav><p id="number">1</p><button onclick="change(1, this)">1</button><button onclick="change(2, this)">2</button><button onclick="change(3, this)">3</button><button onclick="change(4,this)">4</button><button onclick="change(5,this)">5</button></nav>
+<textarea id="myTextArea" spellcheck="false"></textarea>
+<style>
+html {background-color: seashell;}
+#myTextArea {top: 50px; margin-left: 20%; margin-right: auto; height: 100%; width: 50%; position: fixed; outline: none; border: none; padding-left: 10px; padding-top: 10px; resize: none;}
+nav {width: 100%; background-color: blanchedalmond; top: 0px; left: 0%; position: fixed;}
+button {width: 50px; height: 50px; margin-left: 7%; margin-right: 7%; font-family: monospace; background-color: mistyrose; border: none;}
+#number {top: 0%; left: 2%; position: fixed; font-family: monospace;}
+button:focus {background-color: pink;}
+</style>
+<script>
+console.log(localStorage.getItem(1))
+if(localStorage.getItem(1) == ",,,,,") {pageList = ["", "", "", "", "", ""]; console.log("hewu")}
+else {pageList = localStorage.getItem(1).split(",")}
+
+let value = 1
+y = pageList[1].replaceAll("$**E", ",")
+document.getElementById("myTextArea").value = y
+function change(pageNum, y) {
+    x = pageNum
+    z = document.getElementById("myTextArea").value
+    z = z.replaceAll(",", "$**E")
+    pageList[value] = z
+//    console.log(z)
+    document.getElementById("myTextArea").value = pageList[x].replaceAll("$**E", ",")
+    document.getElementById("number").value = x
+    value = x
+    return(pageList, value)
+}
+
+
+window.addEventListener("beforeunload", function (event) {localStorage.setItem(1, pageList)})
+</script>
+</body>
