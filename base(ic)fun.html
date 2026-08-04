@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1></h1>
+    <h2>Basic Idea</h2>
+    <p>The basic idea of Base 1.5(spicy) is that each number represents to which power 1.5 is to be raised. In other words the numbers present are ordinal instead of being cardinal like in base 10.<br>This is done through the following formula: <strong>i = 1.5**i+1</strong>, wherin i denotes the index of the number in the numberline.<br>But wait, this base doesn't seem very plentiful <sub>1</sub>. And that would be well true under normal circumstances, but we have intoroduced an additional part to the number. <br>This part, called it's height, works as follows: <strong>The height may be either R, T or C. Wherin C means the number is rounded up (in the ceiling), T that the number is rounded down (on the floor) and R that the number is not rounded (unambigious). Additionally R also represents the number 1 when without the number part</strong>.<br>This is to ensure the plentifulness<sub>?</sub> of the set, though overlap may still occur, as demostrated below. <br>Thusly the value 1 may be represented as T1, or 1.5 rounded down.</p>
+    <p id="list">The following is a list of the first 20 numbers of base 1.5(spicy). Denoted as follows: <strong>'Count' represents the index i of the number, 'Num' represents the actual number in all its heights: R, T and C</strong>.<br></p>
+    Refrences
+    <ol >
+        <li>using <a href="https://www.youtube.com/watch?v=Bh7o_Q1O1NA">this</a> video as refrence.</li>
+        <li>?. is there truly such a word as 'plentifulness'</li> 
+    </ol>
+    <h2>Some conversion tools</h2>
+    <p>From Base 10 to Base 1.5(spicy) <sub>Doesn't suppoert decimals.</sub></p>
+    <input type="text" id="tenToCouple" value="69">
+    <p id="tenToCoupleAns">C10T6</p>
+    <p>From Base 1.5(spicy) to Base 10 <sub>You may use the notation 'R' to denote a number without rounding, however take into consideration javascripts less than perfect rounding tendencies while doing so.</sub></p>
+    <input type="text" id="coupToTen" value="RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR">
+    <p id="coupToTenAns">69</p>
+</body>
+    <script>
+BASE = 1.5
+
+document.querySelector('h1').innerText = BASE + ' (spicy)'
+
+//console.log('A5B3A1A4B4'.split(/(?=B)|(?=A)/).pop()) ///(?=A)/
+//console.log('Homem'.replaceAll('m', 'n'))
+
+//CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+
+//console.log(Number.isNaN(Number('-')))
+//X = 10
+for(i = 1; i < 21; i++){
+    document.getElementById('list').innerHTML += ('Count: ' + String(i) + ', Num: '+ 'R: ' + String(Math.pow(BASE, i)) + 'T: ' + String(Math.floor(Math.pow(BASE, i))) + 'C: ' + String(Math.ceil(Math.pow(BASE, i))) + '<br>')//'Len:', String(1.5**i).replace('.', '').length
+}
+
+const input = document.getElementById('tenToCouple')
+
+input.oninput = () => {
+    s_ans = ''
+    n_ans = 0
+    val = input.value
+    c = val
+    if(input.value == 0){document.getElementById('tenToCoupleAns').innerText = 0}
+else if(Number.isNaN(Number(input.value)) || input.value < 1 || input.value % 1 !== 0){document.getElementById('tenToCoupleAns').innerText = 'value error'}
+else if(input.value == 1){document.getElementById('tenToCoupleAns').innerText = 'T1'}
+else{
+    h = true
+while(h){
+    i = 0
+    while(true){
+        i++
+        if(Math.floor(BASE**i) >= val){
+            start = BASE**(i-1)
+            end = BASE**i
+            break
+        }
+    }
+    //T & C
+    //console.log(start, i)
+    //m = Math.floor(Math.random()*10)
+    putA = Math.ceil(start) //C
+    putB = Math.floor(end) //T
+    if(putB <= val){s_ans += 'T' + (i), n_ans += putB, val -= putB}
+    else{s_ans += 'C' + (i-1), n_ans += putA, val -= putA}
+    if(c == n_ans){h = false}
+}   
+console.log(document.getElementById('tenToCoupleAns').innerText = s_ans)
+}}
+
+const coupToTen = document.getElementById('coupToTen')
+
+///(?=B)|(?=A)/
+coupToTen.oninput = () => {
+    //console.log(coupToTen.value)
+    val = coupToTen.value.split(/(?=T)|(?=C)|(?=R)/)
+    console.log(val)
+    if(val[val.length-1] == 'T' || val[val.length-1] == 'C'){val.pop()}
+    ans = 0
+    val.forEach(num => {
+        if(num[0] == 'T'){ans += Math.floor(BASE**num.slice(1))}
+        if(num[0] == 'C'){ans += Math.ceil(BASE**num.slice(1))}
+        if(num[0] == 'R'){ans += ((BASE)**num.slice(1))}//(1000**num.slice(1))}
+    });
+    //console.log(val)
+    document.getElementById("coupToTenAns").innerText = ans
+}
+
+
+
+
+
+
+
+
+
+
+    </script>
+</html>
